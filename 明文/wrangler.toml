@@ -1,0 +1,13 @@
+name = "emby"
+main = "worker.js"
+compatibility_date = "2026-07-18"
+placement = { region = "aws:ap-southeast-1" }
+
+[triggers]
+crons = ["0 15 * * *", "0 * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "emby"
+database_id = "5a3fbe65-0471-4e47-a99e-1cc8b6d14265"
+# deploy2
