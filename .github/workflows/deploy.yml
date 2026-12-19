@@ -15,3 +15,5 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: 明文
           command: deploy
+          
+          wranglerVersion: '4'
