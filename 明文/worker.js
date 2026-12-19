@@ -10638,7 +10638,7 @@ async function maybeSendTgGroupDaily(env) {
         const sentRow = await env.DB.prepare("SELECT value FROM app_config WHERE key = 'tg_group_daily_sent'").first();
         if (sentRow && sentRow.value === todayStr) return;
         // 已到点:按"日期"节流,同一天同一小时内只检查一次,避免高频请求重复生成日报
-        if (!(await claimThrottle(env, 'tg_group_daily_last_check_' + todayStr, 3600000))) return;
+        if (!(await claimThrottle(env, 'tg_group_daily_last_check_' + todayStr, 300000))) return;
         const text = await buildDailyReport(env);
         if (!text) return;
         const ok = await sendTgGroup(cfg, text);
